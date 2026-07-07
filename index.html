@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharma Maruti Garage — Mandi Dabwali</title>
+<meta name="description" content="Sharma Maruti Garage, Mandi Dabwali — complete repair, denting, painting, wash & accident repair for all vehicles. 35+ years, genuine parts, honest rates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#1b1e21;
+    --navy:#111820;
+    --red:#c1272d;
+    --red-dim:#8f1e23;
+    --cream:#f3ede2;
+    --cream-dim:#e8e0d1;
+    --steel:#5b6570;
+    --chrome:#babfc4;
+    --line: rgba(243,237,226,0.14);
+    --shadow: 0 20px 40px -20px rgba(0,0,0,0.5);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--charcoal);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    font-weight:700;
+    line-height:1.05;
+  }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  .wrap{ max-width:1140px; margin:0 auto; padding:0 24px; }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--red);
+    font-weight:700;
+  }
+
+  /* ===== NAV ===== */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:var(--charcoal);
+    border-bottom:3px solid var(--red);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px; max-width:1140px; margin:0 auto;
+  }
+  .brand{ display:flex; align-items:center; gap:12px; color:var(--cream); }
+  .brand-mark{
+    width:40px; height:40px; border-radius:50%;
+    background:var(--red); color:var(--cream);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Oswald', sans-serif; font-weight:700; font-size:1.1rem;
+    border:2px solid var(--cream);
+    flex-shrink:0;
+  }
+  .brand-text .name{ font-family:'Oswald',sans-serif; font-weight:700; font-size:1.05rem; letter-spacing:0.03em; text-transform:uppercase; }
+  .brand-text .tag{ font-size:0.68rem; color:var(--chrome); letter-spacing:0.08em; text-transform:uppercase; }
+  .nav-links{ display:flex; align-items:center; gap:28px; }
+  .nav-links a{
+    color:var(--cream); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; font-weight:600;
+    opacity:0.85; transition:opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover{ opacity:1; color:var(--red); }
+  .nav-call{
+    background:var(--red); color:var(--cream) !important; padding:8px 16px; border-radius:3px;
+    font-family:'JetBrains Mono', monospace; font-weight:700; font-size:0.85rem; opacity:1 !important;
+  }
+  .nav-toggle{ display:none; background:none; border:1px solid var(--chrome); color:var(--cream); padding:8px 10px; border-radius:4px; font-size:1rem; }
+
+  @media (max-width: 780px){
+    .nav-links{
+      position:absolute; top:100%; left:0; right:0; background:var(--charcoal);
+      flex-direction:column; align-items:flex-start; gap:0; padding:0;
+      max-height:0; overflow:hidden; transition:max-height 0.3s ease;
+      border-bottom:3px solid var(--red);
+    }
+    .nav-links.open{ max-height:400px; padding:10px 24px 20px; }
+    .nav-links a{ padding:12px 0; width:100%; border-bottom:1px solid var(--line); }
+    .nav-call{ margin-top:8px; text-align:center; }
+    .nav-toggle{ display:block; }
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(193,39,45,0.25), transparent 55%),
+      repeating-linear-gradient(135deg, rgba(243,237,226,0.035) 0 2px, transparent 2px 26px),
+      linear-gradient(180deg, var(--navy), var(--charcoal) 70%);
+    color:var(--cream);
+    padding:88px 0 64px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns: 1.3fr 0.9fr; gap:48px; align-items:center;
+  }
+  .hero h1{ font-size:clamp(2.4rem, 5.2vw, 4rem); margin-bottom:18px; }
+  .hero h1 .accent{ color:var(--red); }
+  .hero p.lede{ font-size:1.08rem; color:var(--chrome); max-width:520px; margin-bottom:30px; }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:14px; margin-bottom:36px; }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 24px; border-radius:3px; font-weight:700; font-size:0.95rem;
+    letter-spacing:0.02em; transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary{ background:var(--red); color:var(--cream); box-shadow:var(--shadow); }
+  .btn-primary:hover{ transform:translateY(-2px); }
+  .btn-ghost{ border:1.5px solid var(--chrome); color:var(--cream); }
+  .btn-ghost:hover{ border-color:var(--red); color:var(--red); }
+
+  .plate{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--cream); color:var(--charcoal);
+    border:2.5px solid var(--charcoal); border-radius:4px;
+    padding:6px 12px; font-family:'JetBrains Mono', monospace; font-weight:700;
+    box-shadow: inset 0 0 0 2px var(--cream);
+  }
+  .plate .flag{ width:6px; align-self:stretch; background:var(--red); border-radius:2px; }
+
+  .stat-row{ display:flex; gap:34px; flex-wrap:wrap; }
+  .stat-row .stat b{ display:block; font-family:'Oswald',sans-serif; font-size:1.9rem; color:var(--red); }
+  .stat-row .stat span{ font-size:0.75rem; color:var(--chrome); text-transform:uppercase; letter-spacing:0.06em; }
+
+  /* stamp / signature element */
+  .stamp-wrap{ position:relative; display:flex; justify-content:center; align-items:center; }
+  .stamp{
+    width:230px; height:230px; border-radius:50%;
+    border:3px solid var(--red);
+    outline:1px solid var(--red);
+    outline-offset:8px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; color:var(--red);
+    transform:rotate(-9deg);
+    background: rgba(193,39,45,0.05);
+    position:relative;
+  }
+  .stamp::before{
+    content:"";
+    position:absolute; inset:18px;
+    border:1px dashed var(--red-dim);
+    border-radius:50%;
+    opacity:0.6;
+  }
+  .stamp .big{ font-family:'Oswald',sans-serif; font-size:1.9rem; font-weight:700; line-height:1; }
+  .stamp .small{ font-family:'JetBrains Mono',monospace; font-size:0.62rem; letter-spacing:0.12em; margin-top:6px; text-transform:uppercase; }
+  .stamp .est{ font-family:'JetBrains Mono',monospace; font-size:0.68rem; margin-top:10px; letter-spacing:0.08em; }
+
+  /* ===== SECTION GENERIC ===== */
+  section{ padding:80px 0; }
+  .section-head{ max-width:640px; margin-bottom:48px; }
+  .section-head h2{ font-size:clamp(1.7rem, 3.4vw, 2.4rem); margin-top:8px; }
+  .section-head p{ color:var(--steel); margin-top:14px; font-size:1.02rem; }
+
+  /* services */
+  .services{ background:var(--cream); }
+  .service-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; }
+  .service-card{
+    background:#fff; border:1px solid var(--cream-dim); border-radius:6px; padding:28px 24px;
+    box-shadow:0 10px 24px -18px rgba(27,30,33,0.25);
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .service-card:hover{ transform:translateY(-4px); box-shadow:0 18px 30px -18px rgba(27,30,33,0.35); }
+  .service-card .ic{
+    width:46px; height:46px; border-radius:50%; background:var(--charcoal); color:var(--red);
+    display:flex; align-items:center; justify-content:center; margin-bottom:16px; font-size:1.3rem;
+  }
+  .service-card h3{ font-size:1.05rem; margin-bottom:8px; }
+  .service-card p{ color:var(--steel); font-size:0.92rem; }
+
+  /* trust band */
+  .trust{ background:var(--charcoal); color:var(--cream); }
+  .trust .section-head p{ color:var(--chrome); }
+  .trust .section-head .eyebrow{ color:var(--red); }
+  .pillars{ display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--line); border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  .pillar{ background:var(--charcoal); padding:30px 24px; }
+  .pillar b{ display:block; font-family:'Oswald',sans-serif; font-size:1.5rem; color:var(--red); margin-bottom:8px; }
+  .pillar span{ color:var(--chrome); font-size:0.88rem; }
+
+  /* accident / insurance */
+  .claims{
+    background:linear-gradient(120deg, var(--red), var(--red-dim));
+    color:var(--cream);
+  }
+  .claims-grid{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+  .claims .eyebrow{ color:rgba(243,237,226,0.85); }
+  .claims h2{ font-size:clamp(1.6rem,3vw,2.2rem); margin:10px 0 18px; }
+  .claims ul{ list-style:none; display:flex; flex-direction:column; gap:12px; margin-top:10px; }
+  .claims ul li{ display:flex; gap:10px; align-items:flex-start; font-size:0.98rem; }
+  .claims ul li::before{ content:"✓"; font-weight:700; background:var(--cream); color:var(--red); width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:0.75rem; margin-top:2px;}
+  .claims-card{
+    background:rgba(243,237,226,0.08); border:1px solid rgba(243,237,226,0.35); border-radius:8px; padding:28px;
+  }
+  .claims-card .mono{ font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(243,237,226,0.75); }
+  .claims-card p{ margin-top:12px; font-size:1.02rem; }
+
+  /* gallery */
+  .gallery{ background:var(--cream); }
+  .gallery-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .photo{ position:relative; border-radius:6px; overflow:hidden; border:1px solid var(--cream-dim); box-shadow:0 14px 30px -20px rgba(27,30,33,0.4); }
+  .photo img{ width:100%; height:340px; object-fit:cover; display:block; filter:saturate(1.03) contrast(1.02); }
+  .photo figcaption{
+    position:absolute; left:0; right:0; bottom:0;
+    background:linear-gradient(0deg, rgba(17,24,32,0.85), transparent);
+    color:var(--cream); padding:16px 18px 14px;
+    font-family:'JetBrains Mono', monospace; font-size:0.78rem; letter-spacing:0.04em;
+  }
+
+  /* location */
+  .location{ background:var(--navy); color:var(--cream); }
+  .loc-grid{ display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:stretch; }
+  .loc-info{ display:flex; flex-direction:column; gap:22px; }
+  .loc-item{ display:flex; gap:14px; align-items:flex-start; }
+  .loc-item .ic{ width:38px; height:38px; border-radius:50%; border:1.5px solid var(--red); color:var(--red); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .loc-item h3{ font-size:0.95rem; margin-bottom:4px; }
+  .loc-item p, .loc-item a{ color:var(--chrome); font-size:0.95rem; }
+  .loc-item a:hover{ color:var(--red); }
+  .single-branch{
+    margin-top:8px; padding:16px 18px; border:1px dashed rgba(193,39,45,0.6); border-radius:6px;
+    font-size:0.88rem; color:var(--chrome); font-family:'JetBrains Mono', monospace;
+  }
+  .map-frame{ border-radius:8px; overflow:hidden; border:1px solid var(--line); min-height:320px; }
+  .map-frame iframe{ width:100%; height:100%; min-height:320px; border:0; filter:grayscale(0.15) contrast(1.05); }
+
+  /* footer */
+  footer{ background:var(--charcoal); color:var(--chrome); padding:36px 0; border-top:3px solid var(--red); }
+  .foot-grid{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; align-items:center; font-size:0.85rem; }
+  .foot-grid .name{ color:var(--cream); font-family:'Oswald',sans-serif; letter-spacing:0.03em; }
+
+  @media (max-width: 900px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .stamp-wrap{ order:-1; }
+    .stamp{ width:170px; height:170px; }
+    .service-grid{ grid-template-columns:repeat(2,1fr); }
+    .pillars{ grid-template-columns:repeat(2,1fr); }
+    .claims-grid{ grid-template-columns:1fr; }
+    .gallery-grid{ grid-template-columns:1fr; }
+    .loc-grid{ grid-template-columns:1fr; }
+  }
+  @media (max-width: 560px){
+    .service-grid{ grid-template-columns:1fr; }
+    .pillars{ grid-template-columns:1fr; }
+    .stat-row{ gap:22px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <nav>
+    <div class="brand">
+      <div class="brand-mark">SM</div>
+      <div class="brand-text">
+        <div class="name">Sharma Maruti Garage</div>
+        <div class="tag">Mandi Dabwali · Sirsa Road</div>
+      </div>
+    </div>
+    <button class="nav-toggle" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+    <div class="nav-links" id="navlinks">
+      <a href="#services">Services</a>
+      <a href="#trust">Why Us</a>
+      <a href="#claims">Accident &amp; Insurance</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#location">Location</a>
+      <a href="tel:9356492000" class="nav-call">📞 93564 92000</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Mandi Dabwali · Sirsa Road, Haryana</div>
+      <h1>Every vehicle.<br>Every repair.<br><span class="accent">One trusted garage.</span></h1>
+      <p class="lede">For 30–35 years, Sharma Maruti Garage has kept Mandi Dabwali on the road — repairs, denting, painting, washing and complete renovation, for any make or model, at honest rates with genuine, authenticated parts.</p>
+      <div class="hero-actions">
+        <a href="tel:9356492000" class="btn btn-primary">Call the Garage Now</a>
+        <a href="#services" class="btn btn-ghost">See Our Services</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>30–35</b><span>Years in Mandi Dabwali</span></div>
+        <div class="stat"><b>All</b><span>Makes &amp; Models</span></div>
+        <div class="stat"><b>100%</b><span>Genuine Parts</span></div>
+        <div class="stat"><b>1</b><span>Location, No Branches</span></div>
+      </div>
+    </div>
+    <div class="stamp-wrap">
+      <div class="plate" style="position:absolute; top:-10px; right:0; z-index:2;">
+        <div class="flag"></div> 93564&nbsp;92000
+      </div>
+      <div class="stamp">
+        <div class="big">TRUSTED</div>
+        <div class="small">Genuine Parts Only</div>
+        <div class="est">EST. — SERVING SINCE THE 1990s</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What we handle</div>
+      <h2>Complete care, under one roof</h2>
+      <p>Whatever the vehicle, whatever the job — our team handles it start to finish, with the same attention that's earned trust here for three decades.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="ic">🔧</div>
+        <h3>General Repair &amp; Service</h3>
+        <p>Full mechanical repair and periodic servicing for cars and other vehicles of any make or model.</p>
+      </div>
+      <div class="service-card">
+        <div class="ic">🎨</div>
+        <h3>Denting &amp; Painting</h3>
+        <p>Panel beating, bodywork correction and factory-match painting that leaves no trace of damage.</p>
+      </div>
+      <div class="service-card">
+        <div class="ic">🚿</div>
+        <h3>Car Wash &amp; Detailing</h3>
+        <p>Thorough exterior and interior washing to keep your vehicle looking as good as it runs.</p>
+      </div>
+      <div class="service-card">
+        <div class="ic">🛠️</div>
+        <h3>Renovation &amp; Restoration</h3>
+        <p>Older or heavily used vehicles brought back to solid, reliable, road-ready condition.</p>
+      </div>
+      <div class="service-card">
+        <div class="ic">⚙️</div>
+        <h3>Genuine Spare Parts</h3>
+        <p>Only original, authenticated parts fitted — no compromises, no local substitutes.</p>
+      </div>
+      <div class="service-card">
+        <div class="ic">💳</div>
+        <h3>Fair, Transparent Rates</h3>
+        <p>Straightforward, genuine pricing explained upfront before any work begins.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust" id="trust">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Why Mandi Dabwali trusts us</div>
+      <h2>Three decades, one address</h2>
+      <p>We've never opened a second branch and never needed to — the same team, the same standards, at the same spot on Sirsa Road since the beginning.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <b>35 Yrs</b>
+        <span>Continuous service to the local community</span>
+      </div>
+      <div class="pillar">
+        <b>Any Make</b>
+        <span>Cars and vehicles of every brand and type</span>
+      </div>
+      <div class="pillar">
+        <b>Original</b>
+        <span>Authenticated parts, never substitutes</span>
+      </div>
+      <div class="pillar">
+        <b>Well-Known</b>
+        <span>A recognised, trusted name across the area</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="claims" id="claims">
+  <div class="wrap claims-grid">
+    <div>
+      <div class="eyebrow">Accident Repair</div>
+      <h2>Accident-damaged? We rebuild it — and handle the paperwork.</h2>
+      <ul>
+        <li>Structural and panel repair for accident-damaged vehicles</li>
+        <li>Denting and painting to restore original condition</li>
+        <li>Support and assistance with your insurance claim process</li>
+        <li>Genuine parts used throughout the repair</li>
+      </ul>
+    </div>
+    <div class="claims-card">
+      <div class="mono">Insurance Claim Support</div>
+      <p>Bring your vehicle in after an accident and we'll guide you through the repair and the claim — so you're not handling it alone.</p>
+      <a href="tel:9356492000" class="btn btn-ghost" style="margin-top:20px; border-color:var(--cream); color:var(--cream);">Call for Claim Assistance</a>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Around the garage</div>
+      <h2>A look at Sharma Maruti Garage</h2>
+      <p>Our workshop and frontage on Sirsa Road, Mandi Dabwali.</p>
+    </div>
+    <div class="gallery-grid">
+      <figure class="photo">
+        <img src="images/garage-front.webp" alt="Sharma Maruti Garage frontage with signage and Total Lubricants branding">
+        <figcaption>Sharma Maruti Garage — frontage, Sirsa Road</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="images/garage-workshop.webp" alt="Sharma Maruti Garage workshop with a vehicle in for service">
+        <figcaption>Workshop floor — repair &amp; service in progress</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="location" id="location">
+  <div class="wrap loc-grid">
+    <div class="loc-info">
+      <div class="eyebrow">Find us</div>
+      <h2 style="margin-bottom:10px;">Visit the Garage</h2>
+      <div class="loc-item">
+        <div class="ic">📍</div>
+        <div>
+          <h3>Address</h3>
+          <p>Near Suraiya Palace, Bathinda Road,<br>Mandi Dabwali – 125104, Distt. Sirsa, Haryana</p>
+        </div>
+      </div>
+      <div class="loc-item">
+        <div class="ic">📞</div>
+        <div>
+          <h3>Phone</h3>
+          <a href="tel:9356492000" class="mono">93564 92000</a>
+        </div>
+      </div>
+      <div class="loc-item">
+        <div class="ic">✉️</div>
+        <div>
+          <h3>Email</h3>
+          <a href="mailto:sharmamarutigarage9@gmail.com">sharmamarutigarage9@gmail.com</a>
+        </div>
+      </div>
+      <div class="single-branch">NOTE — Sharma Maruti Garage has only one location. We do not operate any other branch.</div>
+    </div>
+    <div class="map-frame">
+      <iframe loading="lazy" src="https://www.google.com/maps?q=Sharma+Maruti+Garage+Sirsa+Road+Mandi+Dabwali+125104&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="name">Sharma Maruti Garage</div>
+    <div>Sirsa Road, Mandi Dabwali – 125104 · 93564 92000</div>
+    <div>&copy; <span id="year"></span> Sharma Maruti Garage. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.addEventListener('click', ()=> document.getElementById('navlinks').classList.remove('open'));
+  });
+</script>
+</body>
+</html>
